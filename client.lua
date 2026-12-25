@@ -14,6 +14,7 @@ function StartMinigame(combo)
 	SafeCracker.SoundID 	  = GetSoundId()
 	SafeCracker.Timer 		  = GetGameTimer()
 	SafeCracker.StayClosed = false
+	SafeCracker.LockRotation = 0.0
 
 	if not RequestAmbientAudioBank(SafeCracker.Config.AudioBank, false) then RequestAmbientAudioBank(SafeCracker.Config.AudioBankName, false); end
 	if not HasStreamedTextureDictLoaded(SafeCracker.Config.TextureDict, false) then RequestStreamedTextureDict(SafeCracker.Config.TextureDict, false); end
