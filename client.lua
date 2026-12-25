@@ -11,7 +11,6 @@ function StartMinigame(combo)
 	FreezeEntityPosition(PlayerPedId(), true)
 	SetEntityHeading(PlayerPedId(), ObjectHeading)
 	SafeCracker.MinigameOpen = true
-	SafeCracker.SoundID 	  = GetSoundId()
 	SafeCracker.Timer 		  = GetGameTimer()
 	SafeCracker.StayClosed = false
 	SafeCracker.LockRotation = 0.0
@@ -61,7 +60,7 @@ function InputCheck()
         SafeCracker.LockRotation = SafeCracker.LockRotation - ( rotSpeed * tonumber( leftKeyPressed ) )
         SafeCracker.LockRotation = SafeCracker.LockRotation + ( rotSpeed * tonumber( rightKeyPressed ) )
         if (GetGameTimer() - SafeCracker.Timer) > lockRotation then
-            PlaySoundFrontend(0, SafeCracker.Config.SafeTurnSound, SafeCracker.Config.SafeSoundset, false)
+            PlaySoundFrontend(-1, SafeCracker.Config.SafeTurnSound, SafeCracker.Config.SafeSoundset, false)
             SafeCracker.Timer = GetGameTimer()
         end
     end
@@ -135,7 +134,7 @@ end
 function EndMinigame(won)
 	SafeCracker.MinigameOpen = false
 	if won then
-		PlaySoundFrontend(SafeCracker.SoundID, SafeCracker.Config.SafeFinalSound, SafeCracker.Config.SafeSoundset, true)
+		PlaySoundFrontend(-1, SafeCracker.Config.SafeFinalSound, SafeCracker.Config.SafeSoundset, true)
 		QBCore.Functions.Notify("Safe opened..", "success")
 	else
 		QBCore.Functions.Notify("Safe opening failed..", "error")
